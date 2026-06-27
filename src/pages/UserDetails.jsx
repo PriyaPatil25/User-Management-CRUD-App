@@ -3,13 +3,17 @@ import { Link, useParams } from "react-router-dom";
 import { getUserById } from "../services/userService";
 import "../styles/home.css";
 
+// UserDetails component to display user details
 function UserDetails() {
   const { id } = useParams();
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  // Fetch user details when the component mounts
 useEffect(() => {
+  // Define an asynchronous function to fetch user details
   const fetchUser = async () => {
     try {
       setLoading(true);

@@ -13,6 +13,7 @@ function EditUser() {
     company: "",
   });
 
+  // Fetch existing user data when the component mounts
   useEffect(() => {
     let mounted = true;
 
@@ -41,6 +42,7 @@ function EditUser() {
     };
   }, [id]);
 
+  // Handle input changes
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -50,6 +52,7 @@ function EditUser() {
     }));
   };
 
+  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 

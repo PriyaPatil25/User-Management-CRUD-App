@@ -6,12 +6,14 @@ import "../styles/form.css";
 function CreateUser() {
   const navigate = useNavigate();
 
+  // Initialize form data state
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
   });
 
+  // Handle input changes
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -21,6 +23,7 @@ function CreateUser() {
     }));
   };
 
+  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 
