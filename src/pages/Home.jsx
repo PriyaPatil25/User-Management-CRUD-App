@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUsers, deleteUser } from "../services/userService";
-import "../styles/Home.css";
+import "../styles/home.css";
 
 function Home() {
   const [users, setUsers] = useState([]);
