@@ -1,16 +1,123 @@
-# React + Vite
+# React User Management CRUD Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive User Management CRUD (Create, Read, Update, Delete) application built using React and Vite. The application uses the JSONPlaceholder API to perform user operations and demonstrates concepts such as React Router, API integration, state management, and responsive UI design.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* View all users in a responsive table layout
+* View detailed information of a user
+* Add a new user
+* Edit existing user details
+* Delete a user with confirmation dialog
+* Loading states and error handling
+* Responsive and clean user interface
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* React
+* Vite
+* React Router DOM
+* Axios
+* CSS3
+* JSONPlaceholder API
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src
+├── pages
+│   ├── Home.jsx
+│   ├── UserDetails.jsx
+│   ├── CreateUser.jsx
+│   └── EditUser.jsx
+├── services
+│   └── userService.js
+├── routes
+│   └── AppRoutes.jsx
+├── styles
+│   ├── home.css
+│   └── form.css
+├── App.jsx
+└── main.jsx
+```
+
+## API Used
+
+JSONPlaceholder
+
+Base URL:
+
+https://jsonplaceholder.typicode.com/users
+
+## Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/react-user-management-crud.git
+```
+
+### Navigate to Project Directory
+
+```bash
+cd react-user-management-crud
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+The application will run at:
+
+```text
+http://localhost:5173
+```
+
+## Available Features
+
+### Home Page
+
+* Displays all users
+* Navigate to user details
+* Edit users
+* Delete users
+
+### Add User
+
+* Create a new user using a form
+* Sends POST request
+
+### Edit User
+
+* Prefilled form with existing user data
+* Sends PUT request
+
+### User Details
+
+* Displays complete user information
+
+## Note
+
+JSONPlaceholder is a fake REST API. Create, update, and delete operations are simulated and are not permanently saved on the server.
+
+## Future Improvements
+
+* Search users
+* Pagination
+* Sorting and filtering
+* Dark mode
+* Toast notifications
+
+## Author
+
+**Priyanka Patil**
+
+B.Tech Computer Science Engineering
