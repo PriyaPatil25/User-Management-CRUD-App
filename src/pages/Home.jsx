@@ -4,16 +4,24 @@ import { getUsers, deleteUser } from "../services/userService";
 
 function Home() {
   const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchUsers = async () => {
-      try {
-        const response = await getUsers();
-        setUsers(response.data);
-      } catch (error) {
-        console.error("Failed to fetch users:", error);
-      }
-    };
+  try {
+    setLoading(true);
+    setError("");
+
+    const response = await getUsers();
+    setUsers(response.data);
+  } catch (error) {
+    console.error("Failed to fetch users:", error);
+    setError("Failed to load users. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
     fetchUsers();
   }, []);
@@ -39,6 +47,17 @@ function Home() {
     alert("Something went wrong.");
   }
 };
+if (loading) {
+  return <p style={{ padding: "20px" }}>Loading users...</p>;
+}
+
+if (error) {
+  return (
+    <p style={{ padding: "20px", color: "red" }}>
+      {error}
+    </p>
+  );
+}
 
   return (
     <div style={{ padding: "20px" }}>

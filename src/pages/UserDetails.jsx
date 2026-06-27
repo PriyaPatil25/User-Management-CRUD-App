@@ -6,23 +6,42 @@ function UserDetails() {
   const { id } = useParams();
 
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+const fetchUser = async () => {
+  try {
+    setLoading(true);
+    setError("");
 
-  const fetchUser = async () => {
-    try {
-      const response = await getUserById(id);
-      setUser(response.data);
-    } catch (error) {
-      console.error("Failed to fetch user:", error);
-    }
-  };
+    const response = await getUserById(id);
+    setUser(response.data);
+  } catch (error) {
+    console.error("Failed to fetch user:", error);
+    setError("Failed to load user details.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchUser();
   }, [id]);
 
-  if (!user) {
-    return <p style={{ padding: "20px" }}>Loading user...</p>;
-  }
+ if (loading) {
+  return <p style={{ padding: "20px" }}>Loading user...</p>;
+}
+
+if (error) {
+  return (
+    <p style={{ padding: "20px", color: "red" }}>
+      {error}
+    </p>
+  );
+}
+
+if (!user) {
+  return null;
+}
 
   return (
     <div style={{ padding: "20px" }}>
