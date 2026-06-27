@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getUsers } from "../services/userService";
+import { getUsers, deleteUser } from "../services/userService";
 
 function Home() {
   const [users, setUsers] = useState([]);
@@ -17,6 +17,29 @@ function Home() {
 
     fetchUsers();
   }, []);
+  const handleDelete = async (id) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this user?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    await deleteUser(id);
+
+    setUsers((prevUsers) =>
+      prevUsers.filter((user) => user.id !== id)
+    );
+
+    alert("User deleted successfully!");
+  } catch (error) {
+    console.error("Failed to delete user:", error);
+    alert("Something went wrong.");
+  }
+};
+
   return (
     <div style={{ padding: "20px" }}>
       <h1>User Management</h1>
@@ -52,10 +75,22 @@ function Home() {
               <td>{user.email}</td>
               <td>{user.company.name}</td>
               <td>
-                <Link to={`/users/${user.id}`}>View</Link>
-                {" | "}
-                <Link to={`/edit-user/${user.id}`}>Edit</Link>
-              </td>
+  <Link to={`/users/${user.id}`}>View</Link>
+  {" | "}
+  <Link to={`/edit-user/${user.id}`}>Edit</Link>
+  {" | "}
+  <button
+    onClick={() => handleDelete(user.id)}
+    style={{
+      border: "none",
+      background: "none",
+      color: "red",
+      cursor: "pointer",
+    }}
+  >
+    Delete
+  </button>
+</td>
             </tr>
           ))}
         </tbody>
