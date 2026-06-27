@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createUser } from "../services/userService";
+import "../styles/form.css";
 
 function CreateUser() {
   const navigate = useNavigate();
@@ -44,11 +45,12 @@ function CreateUser() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+<div className="form-container">
+  <div className="form-wrapper">
       <h1>Add User</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "15px" }}>
+<form onSubmit={handleSubmit} className="user-form">   
+       <div className="form-group">
           <label>Name</label>
           <br />
           <input
@@ -60,7 +62,7 @@ function CreateUser() {
           />
         </div>
 
-        <div style={{ marginBottom: "15px" }}>
+        <div className="form-group">
           <label>Email</label>
           <br />
           <input
@@ -72,7 +74,7 @@ function CreateUser() {
           />
         </div>
 
-        <div style={{ marginBottom: "15px" }}>
+        <div className="form-group">
           <label>Company</label>
           <br />
           <input
@@ -84,8 +86,11 @@ function CreateUser() {
           />
         </div>
 
-        <button type="submit">Create User</button>
+        <button type="submit" className="primary-btn">
+          Create User
+        </button>
       </form>
+    </div>
     </div>
   );
 }

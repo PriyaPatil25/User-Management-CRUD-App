@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getUsers, deleteUser } from "../services/userService";
+import "../styles/Home.css";
 
 function Home() {
   const [users, setUsers] = useState([]);
@@ -60,22 +61,14 @@ if (error) {
 }
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>User Management</h1>
-
-      <Link to="/create-user">
-        <button style={{ margin: "20px 0" }}>Add User</button>
-      </Link>
-
-      <table
-        border="1"
-        cellPadding="10"
-        style={{
-          width: "100%",
-          borderCollapse: "collapse",
-          background: "#fff",
-        }}
-      >
+   <div className="page-container">
+<h1 className="page-title">User Management</h1>
+     <div className="top-bar">
+  <Link to="/create-user">
+    <button className="primary-btn">Add User</button>
+  </Link>
+</div>
+      <table className="user-table">
         <thead>
           <tr>
             <th>ID</th>
@@ -93,22 +86,18 @@ if (error) {
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.company.name}</td>
-              <td>
-  <Link to={`/users/${user.id}`}>View</Link>
-  {" | "}
-  <Link to={`/edit-user/${user.id}`}>Edit</Link>
-  {" | "}
-  <button
-    onClick={() => handleDelete(user.id)}
-    style={{
-      border: "none",
-      background: "none",
-      color: "red",
-      cursor: "pointer",
-    }}
-  >
-    Delete
-  </button>
+<td>
+  <div className="actions">
+    <Link to={`/users/${user.id}`}>View</Link>
+    <Link to={`/edit-user/${user.id}`}>Edit</Link>
+
+    <button
+      className="delete-btn"
+      onClick={() => handleDelete(user.id)}
+    >
+      Delete
+    </button>
+  </div>
 </td>
             </tr>
           ))}

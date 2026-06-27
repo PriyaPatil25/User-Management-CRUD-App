@@ -1,0 +1,75 @@
+.page-container {
+  padding: 30px;
+}
+
+.page-title {
+  margin-bottom: 20px;
+}
+
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.user-table th,
+.user-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.user-table th {
+  background-color: #f3f4f6;
+}
+
+.action-btn {
+  margin-right: 10px;
+}
+
+.delete-btn {
+  border: none;
+  background: none;
+  color: red;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+  
+}
+
+.details-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  margin-top: 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.details-card p {
+  margin-bottom: 14px;
+}
+
+.details-actions {
+  margin-top: 24px;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .page-container {
+    padding: 15px;
+  }
+
+  .user-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

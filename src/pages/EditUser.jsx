@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getUserById, updateUser } from "../services/userService";
+import "../styles/form.css";
 
 function EditUser() {
   const { id } = useParams();
@@ -73,11 +74,12 @@ function EditUser() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="form-container">
+ <div className="form-wrapper">
       <h1>Edit User</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "15px" }}>
+      <form onSubmit={handleSubmit} className="user-form">
+        <div className="form-group">
           <label>Name</label>
           <br />
           <input
@@ -89,7 +91,7 @@ function EditUser() {
           />
         </div>
 
-        <div style={{ marginBottom: "15px" }}>
+        <div className="form-group">
           <label>Email</label>
           <br />
           <input
@@ -101,7 +103,7 @@ function EditUser() {
           />
         </div>
 
-        <div style={{ marginBottom: "15px" }}>
+        <div className="form-group">
           <label>Company</label>
           <br />
           <input
@@ -113,8 +115,11 @@ function EditUser() {
           />
         </div>
 
-        <button type="submit">Update User</button>
+        <button type="submit" className="primary-btn">
+          Update User
+        </button>
       </form>
+    </div>
     </div>
   );
 }
